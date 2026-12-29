@@ -14,9 +14,10 @@ import schemdraw
 import schemdraw.elements as elm
 from schemdraw.segments import Segment, SegmentCircle
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 __all__ = ["SrcU", "SrcI", "R", "C", "L", "D", "DZ", "Fil", "Point", "Masse", "Inter", "Gap",
-           "tension", "courant", "echelle", "draw", "save"]
+           "tension", "courant", "echelle", "draw", "save",
+           "Wire", "Dot", "Ground", "Switch", "voltage", "current", "ladder"]
 
 schemdraw.use("svg")
 schemdraw.svgconfig.text = "path"  # math labels as outlines: same look on every device
@@ -112,6 +113,10 @@ def echelle(d, source, branches, sortie=None, sortie_sur=None):
         d += Point(open=True).at((x + 1.5, 0))
         d += (g := Gap().endpoints((x + 1.5, H), (x + 1.5, 0)))
         tension(d, g, f"${sortie}$", sens=-1, ofst=0.4)
+
+
+Wire, Dot, Ground, Switch = Fil, Point, Masse, Inter
+voltage, current, ladder = tension, courant, echelle
 
 
 def draw(fn, fontsize=19, lw=1.6):

@@ -101,6 +101,9 @@ open("circuit.svg", "w").write(draw(circuit))
 | `SrcU`, `SrcI` | French voltage and current sources |
 | `R`, `C`, `L`, `D`, `DZ`, `Fil`, `Point`, `Masse`, `Inter`, `Gap` | IEC resistor, capacitor, coil, diode, Zener, wire, node, ground, switch, invisible gap |
 
+English names work too: `ladder`, `voltage`, `current`, `Wire`, `Dot`, `Ground` and `Switch` are the same objects as
+`echelle`, `tension`, `courant`, `Fil`, `Point`, `Masse` and `Inter`.
+
 Gotcha: schemdraw's `.reverse()` is ignored once `.endpoints()` places an element. Swap the two ends instead
 (`echelle` does it for codes ending with `<`).
 
